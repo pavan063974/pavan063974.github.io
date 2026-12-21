@@ -354,6 +354,30 @@ body.night .cur-r{border-color:rgba(255,255,255,.5)}
 .fin .fcta a.o{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.26)}
 .fin .fcta a:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.4)}
 
+
+/* ---- project photo media ---- */
+.cmedia{position:relative;margin:-28px -28px 18px;height:168px;overflow:hidden;border-radius:21px 21px 0 0}
+.card.feat .cmedia{height:236px}
+.cmedia img{width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .8s cubic-bezier(.2,.8,.2,1);transform-origin:center}
+.card:hover .cmedia img{transform:scale(1.07)}
+.cmedia::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(27,16,53,.14) 0%,rgba(27,16,53,0) 42%,rgba(255,255,255,.42) 100%)}
+.cmedia .cb{position:absolute;top:14px;right:14px;margin:0;z-index:2}
+.ct{display:flex;align-items:center;gap:11px;margin-bottom:14px}
+.cn{font-size:1.15rem;font-weight:800;letter-spacing:-.02em}
+.ico{width:19px;height:19px;flex-shrink:0;stroke:var(--v);fill:none;stroke-width:1.7;
+  stroke-linecap:round;stroke-linejoin:round}
+.ei .ico{width:27px;height:27px;stroke:var(--v)}
+.credit{opacity:.75;font-size:.78rem}
+.credit a{color:inherit}
+
+/* ---- film backdrop photo ---- */
+.lf-photo{position:absolute;inset:0;z-index:0;opacity:0;pointer-events:none;overflow:hidden}
+.lf-photo img{width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
+.lf-photo::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(18,20,43,.72),rgba(18,20,43,.88))}
+
 </style>
 </head>
 <body>
@@ -415,6 +439,7 @@ body.night .cur-r{border-color:rgba(255,255,255,.5)}
 
 <section class="lf" id="story">
  <div class="lf-stage">
+  <div class="lf-photo" id="lfphoto"><img src="img/cargolens.jpg" alt="" loading="lazy"></div>
   <div class="lf-in">
 
    <div class="lf-scene">
@@ -543,7 +568,7 @@ body.night .cur-r{border-color:rgba(255,255,255,.5)}
   </div>
   <div class="grid">
     <div class="card feat g tilt rv"><div class="shine"></div>
-      <div class="ct"><div class="ci">🚢</div><div class="cn">CargoLens — Logistics SaaS ERP</div><div class="cb">In production</div></div>
+      <div class="cmedia"><img src="img/cargolens.jpg" alt="Stacked shipping containers and gantry cranes at a container port" loading="lazy"><span class="cb">In production</span></div><div class="ct"><svg class="ico" viewBox="0 0 24 24"><path d="M2 17l1.5-5h17L22 17"/><path d="M3 20h18"/><path d="M6 12V7h12v5"/><path d="M12 7V4"/></svg><div class="cn">CargoLens — Logistics SaaS ERP</div></div>
       <p>A <b>multi-tenant ERP</b> for freight forwarding, live with three logistics companies. I own it end to end — architecture, the accounting core, the integrations and the releases.</p>
       <div class="fl2">
         <div class="fi"><i>→</i><div>Double-entry accounting with Trial Balance &amp; P&amp;L</div></div>
@@ -555,31 +580,31 @@ body.night .cur-r{border-color:rgba(255,255,255,.5)}
     </div>
 
     <div class="card g tilt rv"><div class="shine"></div>
-      <div class="ct"><div class="ci">🤖</div><div class="cn">GST E-Invoice AI Bot</div></div>
+      <div class="cmedia"><img src="img/aibot.jpg" alt="Lines of JavaScript source code on a dark screen" loading="lazy"></div><div class="ct"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/><path d="M2 13v3M22 13v3"/></svg><div class="cn">GST E-Invoice AI Bot</div></div>
       <p>Automates the GST e-invoice portal end to end — logs in, reads the captcha, requests the OTP once, holds the session, uploads invoices and returns <b>IRN, Ack No and signed QR</b>.</p>
       <div class="tags"><span class="tag">Python</span><span class="tag">Laravel</span><span class="tag">OpenAI API</span></div>
     </div>
 
     <div class="card g tilt rv"><div class="shine"></div>
-      <div class="ct"><div class="ci">📦</div><div class="cn">Live Freight Rate Engine</div></div>
+      <div class="cmedia"><img src="img/freight.jpg" alt="A container crane above a stack of shipping containers" loading="lazy"></div><div class="ct"><svg class="ico" viewBox="0 0 24 24"><path d="M3 16V9l9-5 9 5v7"/><path d="M3 16l9 5 9-5"/><path d="M12 11v10"/><path d="M3 9l9 5 9-5"/></svg><div class="cn">Live Freight Rate Engine</div></div>
       <p>API gateway unifying <b>6 carrier rate and tracking APIs</b> plus Cogoport, surfacing live freight rates directly inside quotations.</p>
       <div class="tags"><span class="tag">Laravel</span><span class="tag">REST APIs</span><span class="tag">OAuth2</span><span class="tag">Python</span></div>
     </div>
 
     <div class="card g tilt rv"><div class="shine"></div>
-      <div class="ct"><div class="ci">🌐</div><div class="cn">NexusHub Customer Portal</div></div>
+      <div class="cmedia"><img src="img/portal.jpg" alt="A laptop displaying an analytics dashboard" loading="lazy"></div><div class="ct"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 010 18a15 15 0 010-18"/></svg><div class="cn">NexusHub Customer Portal</div></div>
       <p>Customer self-service portal connected to the ERP over REST with JWT auth, deployed on cPanel as separate Node.js and Python apps.</p>
       <div class="tags"><span class="tag">Next.js 16</span><span class="tag">FastAPI</span><span class="tag">MySQL</span><span class="tag">JWT</span></div>
     </div>
 
     <div class="card g tilt rv"><div class="shine"></div>
-      <div class="ct"><div class="ci">✉️</div><div class="cn">Sender — Campaigns</div></div>
+      <div class="cmedia"><img src="img/sender.jpg" alt="Chat message bubbles on a phone screen" loading="lazy"></div><div class="ct"><svg class="ico" viewBox="0 0 24 24"><path d="M3 6l9 7 9-7"/><rect x="3" y="5" width="18" height="14" rx="2"/></svg><div class="cn">Sender — Campaigns</div></div>
       <p>Multi-company WhatsApp and email campaign tool with a unified inbox — bulk campaigns, templates, a sending queue, IMAP replies and bounce tracking.</p>
       <div class="tags"><span class="tag">Laravel 12</span><span class="tag">MySQL</span><span class="tag">IMAP</span></div>
     </div>
 
     <div class="card g tilt rv"><div class="shine"></div>
-      <div class="ct"><div class="ci">📊</div><div class="cn">GST Automation Tool</div></div>
+      <div class="cmedia"><img src="img/gsttool.jpg" alt="A calculator and printed financial charts on a desk" loading="lazy"></div><div class="ct"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><div class="cn">GST Automation Tool</div></div>
       <p>GST calculation and Excel automation for non-technical staff, packaged as a <b>distributable Windows EXE</b>.</p>
       <div class="tags"><span class="tag">Python</span><span class="tag">Node.js</span><span class="tag">Excel</span></div>
     </div>
@@ -609,7 +634,7 @@ body.night .cur-r{border-color:rgba(255,255,255,.5)}
 <section id="education"><div class="wrap">
   <div class="rv"><div class="eye">Education</div><h2>Background</h2></div>
   <div class="edu g tilt rv">
-    <div class="ei">🎓</div>
+    <div class="ei"><svg class="ico" viewBox="0 0 24 24"><path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/><path d="M22 8v6"/></svg></div>
     <div>
       <h3>B.E. in Computer Science</h3>
       <div class="in">The Oxford College of Engineering, Bengaluru</div>
@@ -633,7 +658,7 @@ body.night .cur-r{border-color:rgba(255,255,255,.5)}
   </div>
 </div></section>
 
-<footer><div class="wrap">Built by Pavan K · Bengaluru, India</div></footer>
+<footer><div class="wrap">Built by Pavan K · Bengaluru, India<div class="credit" style="margin-top:7px">Photography via <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></div></div></footer>
 
 <script>
 /* ---- headline letter split ---- */
@@ -829,6 +854,8 @@ document.querySelectorAll('h1 .ln').forEach(function(ln){
       el.classList.toggle('on',a>0.45);
     });
     dots.forEach(function(dd,i){ dd.classList.toggle('on',i===cur); });
+    var ph=document.getElementById('lfphoto');
+    if(ph){ var d0=Math.abs(sp-0.5); ph.style.opacity=Math.max(0,1-d0/0.75)*0.55; }
     document.body.classList.toggle('night', r.top<=4 && r.bottom>=window.innerHeight*0.6);
   }
   function onScroll(){ if(!ticking){ ticking=true; requestAnimationFrame(draw); } }
