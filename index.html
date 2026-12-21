@@ -238,6 +238,122 @@ h2{font-size:clamp(2rem,4.6vw,3.1rem);font-weight:900;letter-spacing:-.035em;mar
 .cbox .sub{margin:0 auto 6px}
 .cts{display:flex;gap:13px;flex-wrap:wrap;justify-content:center;margin-top:30px}
 footer{border-top:1px solid rgba(255,255,255,.6);padding:30px 0;text-align:center;color:var(--soft);font-size:.86rem;position:relative;z-index:2;font-weight:500}
+
+/* ================= SCROLL FILM ================= */
+.lf{position:relative;height:560vh;z-index:3}
+.lf-stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#12142B;display:grid;place-items:center}
+.lf-stage::before{content:'';position:absolute;inset:-10%;pointer-events:none;
+  background:radial-gradient(900px 620px at 22% 26%,rgba(124,58,237,.42),transparent 68%),
+             radial-gradient(820px 600px at 80% 72%,rgba(6,182,212,.34),transparent 70%),
+             radial-gradient(700px 520px at 60% 10%,rgba(236,72,153,.22),transparent 70%);
+  animation:fdrift 20s ease-in-out infinite alternate}
+@keyframes fdrift{to{transform:translate(-70px,46px) scale(1.16)}}
+.lf-in{position:relative;z-index:2;width:min(100% - 56px,1120px);height:min(76vh,620px)}
+.lf-scene{position:absolute;inset:0;display:grid;grid-template-columns:1.02fr .98fr;gap:46px;align-items:center;
+  opacity:0;will-change:opacity,transform}
+@media(max-width:900px){.lf-scene{grid-template-columns:1fr;gap:26px;align-content:center}.lf-in{height:min(80vh,660px)}}
+.lf-cap .k{display:inline-block;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:800;
+  color:#A9C0FF;margin-bottom:14px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.16)}
+.lf-cap h2{color:#fff;font-size:clamp(1.9rem,3.7vw,3.3rem);font-weight:900;letter-spacing:-.038em;line-height:1.05}
+.lf-cap h2 em{font-style:normal;background:linear-gradient(110deg,#A9C0FF,#67E8F9 55%,#F9A8D4);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.lf-cap p{color:#C3CCF0;margin-top:16px;font-size:clamp(.98rem,1.15vw,1.14rem);max-width:30rem;line-height:1.55}
+.lf-vis{position:relative;display:grid;place-items:center;min-height:0}
+@media(max-width:900px){.lf-vis{order:-1}.lf-cap p{display:none}}
+
+.lf-rail{position:absolute;right:max(16px,3vw);top:50%;transform:translateY(-50%);display:grid;gap:11px;z-index:4}
+.lf-rail i{width:7px;height:7px;border-radius:999px;background:rgba(255,255,255,.26);transition:all .45s cubic-bezier(.2,.8,.2,1)}
+.lf-rail i.on{background:#fff;height:28px}
+.lf-cue{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);width:1px;height:46px;
+  background:rgba(255,255,255,.2);overflow:hidden;z-index:4}
+.lf-cue i{position:absolute;left:0;width:1px;height:16px;background:#fff;animation:cue 1.8s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes cue{0%{top:-18px}100%{top:48px}}
+
+/* nav turns light-on-dark while the film is pinned */
+body.night nav{background:rgba(18,20,43,.5);border-color:rgba(255,255,255,.14);box-shadow:none}
+body.night .brand{color:#fff}
+body.night .nl a{color:#C3CCF0}
+body.night .nl a:hover{color:#fff;background:rgba(255,255,255,.1)}
+body.night .cur{background:#fff}
+body.night .cur-r{border-color:rgba(255,255,255,.5)}
+
+/* ---- shared dark glass ---- */
+.dg{background:rgba(255,255,255,.07);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,.16);box-shadow:0 30px 80px -30px rgba(0,0,0,.7)}
+
+/* ---- S1 browser frame ---- */
+.frame{width:100%;max-width:520px;border-radius:16px;overflow:hidden}
+.fch{height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;background:rgba(255,255,255,.08);
+  border-bottom:1px solid rgba(255,255,255,.12)}
+.fch b{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.3)}
+.fch em{margin-left:12px;font-style:normal;font-size:.7rem;color:#9FB0E0;font-family:'JetBrains Mono',monospace}
+.fbd{display:grid;grid-template-columns:52px 1fr;height:250px}
+.fsd{border-right:1px solid rgba(255,255,255,.1);padding:14px 0;display:grid;gap:11px;align-content:start;justify-items:center}
+.fsd i{width:22px;height:5px;border-radius:3px;background:rgba(255,255,255,.22)}
+.fsd i:first-child{background:linear-gradient(90deg,#A9C0FF,#67E8F9)}
+.fmn{padding:15px;display:grid;gap:13px;align-content:start}
+.fcd{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.fcd div{height:46px;border-radius:9px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1);
+  transform:translateY(14px);opacity:0;transition:all .6s cubic-bezier(.2,.8,.2,1)}
+.lf-scene.on .fcd div{transform:none;opacity:1}
+.lf-scene.on .fcd div:nth-child(2){transition-delay:.09s}
+.lf-scene.on .fcd div:nth-child(3){transition-delay:.18s}
+.fbar{display:flex;align-items:flex-end;gap:8px;height:120px;padding-top:6px}
+.fbar b{flex:1;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#A9C0FF,#67E8F9);height:0;
+  transition:height .8s cubic-bezier(.2,.8,.2,1)}
+.lf-scene.on .fbar b{height:var(--h)}
+
+/* ---- S2 ledger ---- */
+.ldg{width:100%;max-width:520px;border-radius:16px;padding:18px;font-size:.84rem}
+.lrw{display:grid;grid-template-columns:1.6fr .8fr .8fr;gap:10px;padding:9px 10px;border-radius:8px;color:#C3CCF0;
+  opacity:0;transform:translateX(-18px);transition:all .55s cubic-bezier(.2,.8,.2,1)}
+.lf-scene.on .lrw{opacity:1;transform:none}
+.lf-scene.on .lrw:nth-child(2){transition-delay:.08s}
+.lf-scene.on .lrw:nth-child(3){transition-delay:.16s}
+.lf-scene.on .lrw:nth-child(4){transition-delay:.24s}
+.lf-scene.on .lrw:nth-child(5){transition-delay:.32s}
+.lf-scene.on .lrw:nth-child(6){transition-delay:.44s}
+.lrw.hd{color:#8E9CC9;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.lrw.tt{background:rgba(255,255,255,.1);color:#fff;font-weight:800;margin-top:7px;
+  border:1px solid rgba(169,192,255,.3)}
+.lrw span:nth-child(n+2){text-align:right;font-family:'JetBrains Mono',monospace}
+
+/* ---- S3 e-invoice + QR ---- */
+.inv{width:100%;max-width:430px;border-radius:16px;padding:22px}
+.ivh{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.ivh b{color:#fff;font-size:.95rem;letter-spacing:.04em}
+.ivh em{font-style:normal;font-size:.66rem;font-weight:700;padding:5px 11px;border-radius:999px;color:#06281F;
+  background:linear-gradient(135deg,#34D399,#67E8F9)}
+.ivl{font-size:.64rem;color:#8E9CC9;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:5px}
+.ivn{font-family:'JetBrains Mono',monospace;color:#A9C0FF;font-size:.78rem;word-break:break-all;margin-bottom:16px;line-height:1.5}
+.qr{display:grid;grid-template-columns:repeat(21,1fr);gap:1.5px;width:148px;margin:0 auto}
+.qr i{aspect-ratio:1;border-radius:1px;background:transparent;transition:background .35s}
+.lf-scene.on .qr i.f{background:#fff}
+
+/* ---- S4 integrations ---- */
+.net{position:relative;width:100%;max-width:440px;aspect-ratio:1/.82}
+.nhub{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:112px;height:112px;border-radius:50%;
+  display:grid;place-items:center;text-align:center;font-weight:800;font-size:.76rem;color:#fff;line-height:1.25;
+  background:linear-gradient(135deg,rgba(124,58,237,.9),rgba(6,182,212,.9));box-shadow:0 0 54px rgba(103,232,249,.5);z-index:2}
+.nod{position:absolute;padding:8px 14px;border-radius:999px;font-size:.76rem;font-weight:700;color:#fff;white-space:nowrap;
+  background:rgba(255,255,255,.1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.2);transform:translate(-50%,-50%) scale(.6);opacity:0;
+  transition:all .6s cubic-bezier(.2,.8,.2,1)}
+.lf-scene.on .nod{transform:translate(-50%,-50%) scale(1);opacity:1}
+.nsvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.nsvg line{stroke:rgba(169,192,255,.4);stroke-width:1;stroke-dasharray:4 5;animation:dash 14s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-180}}
+
+/* ---- S5 finale ---- */
+.fin{text-align:center;grid-column:1/-1;display:grid;place-items:center;gap:18px}
+.fin h2{font-size:clamp(2.1rem,4.6vw,3.9rem);max-width:17ch}
+.fin .fcta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.fin .fcta a{padding:14px 26px;border-radius:14px;font-weight:700;font-size:.94rem;text-decoration:none;color:#12142B;
+  background:#fff;transition:transform .25s,box-shadow .25s}
+.fin .fcta a.o{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.26)}
+.fin .fcta a:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.4)}
+
 </style>
 </head>
 <body>
@@ -295,6 +411,97 @@ footer{border-top:1px solid rgba(255,255,255,.6);padding:30px 0;text-align:cente
  </div>
 
 </div></header>
+
+
+<section class="lf" id="story">
+ <div class="lf-stage">
+  <div class="lf-in">
+
+   <div class="lf-scene">
+     <div class="lf-cap">
+       <span class="k">The product</span>
+       <h2>One ERP, <em>three companies</em>, running every day.</h2>
+       <p>CargoLens is a multi-tenant SaaS ERP for freight forwarding. I lead it end to end — architecture, the accounting core, the integrations, and every production release.</p>
+     </div>
+     <div class="lf-vis">
+       <div class="frame dg">
+         <div class="fch"><b></b><b></b><b></b><em>cargolens</em></div>
+         <div class="fbd">
+           <div class="fsd"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+           <div class="fmn">
+             <div class="fcd"><div></div><div></div><div></div></div>
+             <div class="fbar"><b style="--h:38%"></b><b style="--h:62%"></b><b style="--h:46%"></b><b style="--h:84%"></b><b style="--h:56%"></b><b style="--h:72%"></b><b style="--h:93%"></b></div>
+           </div>
+         </div>
+       </div>
+     </div>
+   </div>
+
+   <div class="lf-scene">
+     <div class="lf-cap">
+       <span class="k">The hard part</span>
+       <h2>A real <em>double-entry</em> accounting engine.</h2>
+       <p>Automatic GL posting, receipts, vendor bills, credit and debit notes, multi-currency invoices and bank reconciliation — closing out to a Trial Balance and P&amp;L that actually balance.</p>
+     </div>
+     <div class="lf-vis">
+       <div class="ldg dg">
+         <div class="lrw hd"><span>Account</span><span>Debit</span><span>Credit</span></div>
+         <div class="lrw"><span>Accounts Receivable</span><span>1,18,000</span><span>—</span></div>
+         <div class="lrw"><span>Freight Revenue</span><span>—</span><span>1,00,000</span></div>
+         <div class="lrw"><span>Output GST @ 18%</span><span>—</span><span>18,000</span></div>
+         <div class="lrw"><span>Bank — HDFC</span><span>3,54,000</span><span>3,54,000</span></div>
+         <div class="lrw tt"><span>Trial Balance</span><span>4,72,000</span><span>4,72,000</span></div>
+       </div>
+     </div>
+   </div>
+
+   <div class="lf-scene">
+     <div class="lf-cap">
+       <span class="k">Government integration</span>
+       <h2>GST e-invoicing, <em>one OTP</em>, start to finish.</h2>
+       <p>Direct integration with the GST portal — it signs in, holds the session, uploads the invoice and returns the IRN, Ack No and signed QR. No one on the accounts desk types a thing.</p>
+     </div>
+     <div class="lf-vis">
+       <div class="inv dg">
+         <div class="ivh"><b>TAX INVOICE</b><em>IRN GENERATED</em></div>
+         <div class="ivl">Invoice Reference Number</div>
+         <div class="ivn" id="irn"></div>
+         <div class="qr" id="qr"></div>
+       </div>
+     </div>
+   </div>
+
+   <div class="lf-scene">
+     <div class="lf-cap">
+       <span class="k">Integrations</span>
+       <h2>Six carriers, <em>one rate call</em>.</h2>
+       <p>An API gateway unifying six carrier rate and tracking APIs plus Cogoport, so live freight rates appear inside a quotation instead of in somebody's inbox.</p>
+     </div>
+     <div class="lf-vis">
+       <div class="net" id="net">
+         <svg class="nsvg" id="nsvg"></svg>
+         <div class="nhub">Rate<br>Gateway</div>
+       </div>
+     </div>
+   </div>
+
+   <div class="lf-scene">
+     <div class="lf-cap fin">
+       <span class="k">And that is the job</span>
+       <h2>I build the parts that <em>cannot be wrong</em>.</h2>
+       <p style="max-width:34rem">Money, tax, and government filings. Looking for a backend or full stack role in Bengaluru where that matters.</p>
+       <div class="fcta">
+         <a href="mailto:pavankcse2025@gmail.com">pavankcse2025@gmail.com</a>
+         <a class="o" href="#projects">See the projects</a>
+       </div>
+     </div>
+   </div>
+
+  </div>
+  <div class="lf-rail" id="rail"></div>
+  <div class="lf-cue"><i></i></div>
+ </div>
+</section>
 
 <div class="mq"><div class="mq-in" id="mq"></div></div>
 
@@ -557,6 +764,79 @@ document.querySelectorAll('h1 .ln').forEach(function(ln){
     el.addEventListener('pointerleave',function(){r.classList.remove('big')});
   });
 })();
+
+/* ================= SCROLL FILM ================= */
+(function(){
+  var film=document.querySelector('.lf'); if(!film)return;
+  var stage=film.querySelector('.lf-stage');
+  var scenes=[].slice.call(film.querySelectorAll('.lf-scene'));
+  var n=scenes.length;
+
+  /* rail dots */
+  var rail=document.getElementById('rail');
+  scenes.forEach(function(){ rail.appendChild(document.createElement('i')); });
+  var dots=[].slice.call(rail.children);
+
+  /* IRN string */
+  var hex='0123456789abcdef', irn='', hs=20260221;
+  for(var i=0;i<64;i++){ hs=(Math.imul(hs,1103515245)+12345)&0x7fffffff; irn+=hex[(hs>>>11)&15]; }
+  document.getElementById('irn').textContent=irn;
+
+  /* pseudo-QR */
+  var qr=document.getElementById('qr'), seed=99;
+  function rnd(){ seed=(Math.imul(seed,1103515245)+12345)&0x7fffffff; return ((seed>>>9)&0xffff)/0xffff; }
+  for(var k=0;k<441;k++){
+    var c=document.createElement('i');
+    var x=k%21, y=(k/21)|0;
+    var fin=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);
+    var edge=fin&&((x%7===0||x%7===6||y%7===0||y%7===6)||(x%7>1&&x%7<5&&y%7>1&&y%7<5));
+    if(fin?edge:rnd()>0.5) c.className='f';
+    qr.appendChild(c);
+  }
+
+  /* integration nodes */
+  var names=['CMA CGM','Maersk','Hapag-Lloyd','ZIM','IQAX','Cogoport'];
+  var net=document.getElementById('net'), svg=document.getElementById('nsvg');
+  names.forEach(function(nm,i){
+    var a=(i/names.length)*Math.PI*2 - Math.PI/2;
+    var x=50+Math.cos(a)*41, y=50+Math.sin(a)*41;
+    var d=document.createElement('div');
+    d.className='nod'; d.textContent=nm;
+    d.style.left=x+'%'; d.style.top=y+'%';
+    d.style.transitionDelay=(i*0.08)+'s';
+    net.appendChild(d);
+    var ln=document.createElementNS('http://www.w3.org/2000/svg','line');
+    ln.setAttribute('x1','50%'); ln.setAttribute('y1','50%');
+    ln.setAttribute('x2',x+'%'); ln.setAttribute('y2',y+'%');
+    svg.appendChild(ln);
+  });
+
+  var ticking=false;
+  function draw(){
+    ticking=false;
+    var r=film.getBoundingClientRect();
+    var total=film.offsetHeight-window.innerHeight;
+    var p=total>0?(-r.top)/total:0;
+    p=Math.max(0,Math.min(1,p));
+    var sp=p*n;
+    var cur=Math.max(0,Math.min(n-1,Math.round(sp-0.5)));
+    scenes.forEach(function(el,i){
+      var d=sp-(i+0.5);
+      var a=1-Math.min(1,Math.abs(d)/0.62);
+      a=a*a*(3-2*a);
+      el.style.opacity=a;
+      el.style.transform='translateY('+(d*-46)+'px) scale('+(0.955+0.045*a)+')';
+      el.classList.toggle('on',a>0.45);
+    });
+    dots.forEach(function(dd,i){ dd.classList.toggle('on',i===cur); });
+    document.body.classList.toggle('night', r.top<=4 && r.bottom>=window.innerHeight*0.6);
+  }
+  function onScroll(){ if(!ticking){ ticking=true; requestAnimationFrame(draw); } }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  draw();
+})();
+
 </script>
 </body>
 </html>
