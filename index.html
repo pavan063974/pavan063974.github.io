@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pavan K — Full Stack Developer</title>
+<meta name="description" content="Full stack developer in Bengaluru. Lead developer of CargoLens, a multi-tenant SaaS ERP in production. Python, FastAPI, Laravel, React, Next.js.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#070A0F; --surface:#0E131C; --surface2:#141B26;
+  --line:#1E2836; --text:#E8EEF6; --muted:#8696AC; --dim:#5A6A80;
+  --a1:#7C8BFF; --a2:#2DD4D4;
+  --max:1120px;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  line-height:1.65; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+
+/* ---------- ambient background ---------- */
+.bg-grid{
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:64px 64px; opacity:.28;
+  mask-image:radial-gradient(ellipse 80% 55% at 50% 0%,#000 25%,transparent 75%);
+  -webkit-mask-image:radial-gradient(ellipse 80% 55% at 50% 0%,#000 25%,transparent 75%);
+}
+.glow{
+  position:fixed; width:620px; height:620px; border-radius:50%; z-index:0; pointer-events:none;
+  background:radial-gradient(circle,rgba(124,139,255,.16),transparent 68%);
+  filter:blur(44px); transition:transform .9s cubic-bezier(.2,.8,.2,1);
+}
+.wrap{position:relative; z-index:1; max-width:var(--max); margin:0 auto; padding:0 28px}
+
+/* ---------- nav ---------- */
+.progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:60;background:linear-gradient(90deg,var(--a1),var(--a2))}
+nav{
+  position:fixed; top:0; left:0; right:0; z-index:50;
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  background:rgba(7,10,15,.72); border-bottom:1px solid transparent; transition:border-color .3s;
+}
+nav.stuck{border-bottom-color:var(--line)}
+.nav-in{max-width:var(--max);margin:0 auto;padding:16px 28px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:800;font-size:1.02rem;letter-spacing:-.02em;text-decoration:none;color:var(--text)}
+.brand span{background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:30px;align-items:center}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.88rem;font-weight:500;transition:color .2s;position:relative}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:-5px;width:0;height:1.5px;background:linear-gradient(90deg,var(--a1),var(--a2));transition:width .25s}
+.nav-links a:hover{color:var(--text)} .nav-links a:hover::after{width:100%}
+.nav-cta{
+  padding:9px 18px;border-radius:9px;font-size:.85rem;font-weight:600;text-decoration:none;
+  color:#070A0F;background:linear-gradient(135deg,var(--a1),var(--a2));transition:transform .2s,box-shadow .2s;
+}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(124,139,255,.3)}
+@media(max-width:760px){.nav-links{display:none}}
+
+/* ---------- hero ---------- */
+header{min-height:100vh;display:flex;align-items:center;padding:120px 0 70px;position:relative}
+.pill{
+  display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:999px;
+  border:1px solid var(--line);background:var(--surface);font-size:.8rem;color:var(--muted);margin-bottom:26px
+}
+.dot{width:7px;height:7px;border-radius:50%;background:#34D399;box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+h1{font-size:clamp(2.7rem,7.5vw,4.9rem);font-weight:800;line-height:1.03;letter-spacing:-.035em;margin-bottom:20px}
+.grad{background:linear-gradient(120deg,var(--a1),var(--a2) 55%,var(--a1));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;background-size:220% auto;animation:shift 7s linear infinite}
+@keyframes shift{to{background-position:220% center}}
+.role{font-size:clamp(1.05rem,2.4vw,1.4rem);color:var(--muted);font-weight:500;min-height:1.7em;margin-bottom:22px}
+.role b{color:var(--text);font-weight:600}
+.caret{display:inline-block;width:2px;height:1.05em;background:var(--a2);vertical-align:-.16em;margin-left:3px;animation:blink 1s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+.lede{font-size:1.06rem;color:var(--muted);max-width:620px;margin-bottom:36px}
+.lede strong{color:var(--text);font-weight:600}
+.btns{display:flex;gap:13px;flex-wrap:wrap;margin-bottom:58px}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:11px;
+  font-size:.92rem;font-weight:600;text-decoration:none;transition:transform .2s,box-shadow .2s,border-color .2s,background .2s
+}
+.btn-p{color:#070A0F;background:linear-gradient(135deg,var(--a1),var(--a2))}
+.btn-p:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(124,139,255,.32)}
+.btn-s{color:var(--text);border:1px solid var(--line);background:var(--surface)}
+.btn-s:hover{transform:translateY(-3px);border-color:var(--a1);background:var(--surface2)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stat{background:var(--surface);padding:22px 20px}
+.stat .n{font-size:1.75rem;font-weight:800;letter-spacing:-.025em;background:linear-gradient(135deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.stat .l{font-size:.78rem;color:var(--dim);margin-top:3px}
+
+/* ---------- sections ---------- */
+section{padding:94px 0;position:relative;scroll-margin-top:70px}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:.78rem;letter-spacing:.17em;text-transform:uppercase;color:var(--a2);margin-bottom:14px;font-weight:600}
+.eyebrow::before{content:'';width:26px;height:1px;background:linear-gradient(90deg,var(--a1),var(--a2))}
+h2{font-size:clamp(1.85rem,4.2vw,2.6rem);font-weight:800;letter-spacing:-.03em;margin-bottom:16px}
+.sub{color:var(--muted);max-width:620px;margin-bottom:46px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- experience ---------- */
+.tl{position:relative;padding-left:30px}
+.tl::before{content:'';position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:linear-gradient(180deg,var(--a1),var(--a2),transparent)}
+.job{position:relative;padding-bottom:42px}
+.job:last-child{padding-bottom:0}
+.job::before{content:'';position:absolute;left:-29px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--a1)}
+.job-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:3px}
+.job-t{font-size:1.14rem;font-weight:700}
+.job-c{color:var(--a2);font-weight:600;font-size:1.02rem}
+.job-d{margin-left:auto;font-size:.82rem;color:var(--dim);white-space:nowrap}
+.job-n{font-size:.9rem;color:var(--dim);font-style:italic;margin-bottom:13px}
+.job ul{list-style:none}
+.job li{position:relative;padding-left:19px;color:var(--muted);font-size:.94rem;margin-bottom:8px}
+.job li::before{content:'';position:absolute;left:0;top:.68em;width:5px;height:5px;border-radius:50%;background:var(--a1);opacity:.75}
+.job li b{color:var(--text);font-weight:600}
+@media(max-width:620px){.job-d{margin-left:0;width:100%}}
+
+/* ---------- projects ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:20px}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px;
+  transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s;position:relative;overflow:hidden
+}
+.card::after{content:'';position:absolute;inset:0;border-radius:16px;padding:1px;background:linear-gradient(135deg,var(--a1),var(--a2));opacity:0;transition:opacity .3s;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.card:hover{transform:translateY(-5px);box-shadow:0 20px 44px rgba(0,0,0,.45)}
+.card:hover::after{opacity:1}
+.card.feat{grid-column:1/-1;background:linear-gradient(135deg,var(--surface),var(--surface2))}
+.c-top{display:flex;align-items:center;gap:11px;margin-bottom:13px}
+.c-ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(124,139,255,.17),rgba(45,212,212,.17));border:1px solid var(--line);font-size:1.05rem}
+.c-t{font-size:1.1rem;font-weight:700;letter-spacing:-.01em}
+.c-badge{margin-left:auto;font-size:.7rem;padding:4px 10px;border-radius:999px;background:rgba(52,211,153,.12);color:#34D399;border:1px solid rgba(52,211,153,.25);font-weight:600;white-space:nowrap}
+.card p{color:var(--muted);font-size:.93rem;margin-bottom:16px}
+.card p b{color:var(--text);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{font-size:.74rem;padding:4px 11px;border-radius:7px;background:var(--surface2);border:1px solid var(--line);color:var(--muted)}
+.card.feat .tag{background:rgba(7,10,15,.5)}
+.feat-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:11px;margin:16px 0}
+.fl{display:flex;gap:10px;align-items:flex-start;font-size:.89rem;color:var(--muted)}
+.fl span{color:var(--a2);flex-shrink:0;font-weight:700}
+
+/* ---------- skills ---------- */
+.sk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:18px}
+.sk{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;transition:border-color .3s}
+.sk:hover{border-color:rgba(124,139,255,.4)}
+.sk h3{font-size:.8rem;letter-spacing:.13em;text-transform:uppercase;color:var(--a2);margin-bottom:15px;font-weight:700}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pl{font-size:.85rem;padding:6px 13px;border-radius:8px;background:var(--surface2);border:1px solid var(--line);transition:transform .2s,border-color .2s,color .2s;cursor:default}
+.pl:hover{transform:translateY(-2px);border-color:var(--a1);color:var(--text)}
+
+/* ---------- education / contact ---------- */
+.edu{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.edu-ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:1.4rem;background:linear-gradient(135deg,rgba(124,139,255,.17),rgba(45,212,212,.17));border:1px solid var(--line);flex-shrink:0}
+.edu h3{font-size:1.1rem;font-weight:700;margin-bottom:3px}
+.edu .i{color:var(--a2);font-weight:600;font-size:.95rem}
+.edu .m{color:var(--dim);font-size:.86rem;margin-top:5px}
+.edu .g{margin-left:auto;text-align:right}
+.edu .g .v{font-size:1.5rem;font-weight:800;background:linear-gradient(135deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.edu .g .k{font-size:.74rem;color:var(--dim)}
+@media(max-width:620px){.edu .g{margin-left:0;text-align:left}}
+
+#contact{text-align:center;padding-bottom:70px}
+#contact .eyebrow{justify-content:center}
+#contact .sub{margin-left:auto;margin-right:auto}
+.cts{display:flex;gap:13px;flex-wrap:wrap;justify-content:center;margin-bottom:34px}
+footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:var(--dim);font-size:.85rem;position:relative;z-index:1}
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="glow" id="glow"></div>
+<div class="progress" id="prog"></div>
+
+<nav id="nav"><div class="nav-in">
+  <a href="#top" class="brand">Pavan<span>.K</span></a>
+  <div class="nav-links">
+    <a href="#work">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="mailto:pavankcse2025@gmail.com" class="nav-cta">Get in touch</a>
+</div></nav>
+
+<header id="top"><div class="wrap">
+  <div class="pill"><span class="dot"></span> Open to backend &amp; full stack roles · Bengaluru</div>
+  <h1>Pavan K<br><span class="grad">Full Stack Developer</span></h1>
+  <p class="role mono" id="typed"><span class="caret"></span></p>
+  <p class="lede">
+    I lead development of <strong>CargoLens</strong>, a multi-tenant SaaS ERP running in production for
+    <strong>three logistics companies</strong>. I built its double-entry accounting engine, its GST
+    e-invoicing integration, and an in-app assistant on the OpenAI API.
+  </p>
+  <div class="btns">
+    <a href="#projects" class="btn btn-p">View my work →</a>
+    <a href="https://github.com/pavan063974" target="_blank" rel="noopener" class="btn btn-s">GitHub</a>
+    <a href="https://linkedin.com/in/pavan-k-790721359" target="_blank" rel="noopener" class="btn btn-s">LinkedIn</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="n" data-to="3">0</div><div class="l">Companies live on CargoLens</div></div>
+    <div class="stat"><div class="n" data-to="31">0</div><div class="l">Data sources in report builder</div></div>
+    <div class="stat"><div class="n" data-to="6">0</div><div class="l">Carrier APIs integrated</div></div>
+    <div class="stat"><div class="n" data-to="36">0</div><div class="l">Metrics in sales reporting</div></div>
+  </div>
+</div></header>
+
+<section id="work"><div class="wrap">
+  <div class="rv">
+    <div class="eyebrow">Experience</div>
+    <h2>Where I've shipped</h2>
+    <p class="sub">Production systems with real users, real money moving through them, and real accountability when something breaks.</p>
+  </div>
+  <div class="tl">
+    <div class="job rv">
+      <div class="job-h">
+        <span class="job-t">Senior Full Stack Developer</span>
+        <span class="job-c">Kredo Analytics</span>
+        <span class="job-d mono">Apr 2025 — Present</span>
+      </div>
+      <div class="job-n">Bengaluru · Lead developer, CargoLens ERP</div>
+      <ul>
+        <li>Built the <b>double-entry accounting engine</b> — automatic GL posting, receipts, vendor bills, credit and debit notes, multi-currency invoices, bank reconciliation, Trial Balance and P&amp;L.</li>
+        <li>Built <b>GST e-invoicing</b>: portal integration producing IRN, Ack No and signed QR, with session handling and a single-OTP flow.</li>
+        <li>Delivered the full business workflow — enquiry, quotation, job, AWB/BL, customs clearance, invoicing — with <b>role-based access control and a full audit trail</b>.</li>
+        <li>Built a <b>Universal Report Builder</b> over 31 data sources, Job/Party 360 views, a 36-metric sales report and Chart.js analytics with Excel export.</li>
+        <li>Integrated <b>6 carrier rate and tracking APIs</b> — CMA CGM, Maersk, Hapag-Lloyd, ZIM, IQAX, OpenSky — plus Cogoport.</li>
+        <li>Own <b>production releases</b> on cPanel/Linux with Git, run client requirement sessions and user training.</li>
+      </ul>
+    </div>
+    <div class="job rv">
+      <div class="job-h">
+        <span class="job-t">Python Developer Intern</span>
+        <span class="job-c">ADVI Group of Companies</span>
+        <span class="job-d mono">Jan 2025 — May 2025</span>
+      </div>
+      <ul><li>Built Python applications and automation scripts supporting daily business operations.</li></ul>
+    </div>
+    <div class="job rv">
+      <div class="job-h">
+        <span class="job-t">Python Developer Intern</span>
+        <span class="job-c">Anspro Technology</span>
+        <span class="job-d mono">Jun 2024 — Sep 2024</span>
+      </div>
+      <ul><li>Developed and optimised Python features across ongoing projects, focusing on clean, efficient code.</li></ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <div class="rv">
+    <div class="eyebrow">Selected work</div>
+    <h2>Things I've built</h2>
+    <p class="sub">From a full ERP down to a Windows tool that automates a government portal.</p>
+  </div>
+  <div class="grid">
+    <div class="card feat rv">
+      <div class="c-top">
+        <div class="c-ic">🚢</div>
+        <div class="c-t">CargoLens — Logistics SaaS ERP</div>
+        <div class="c-badge">In production</div>
+      </div>
+      <p>A <b>multi-tenant ERP</b> for freight forwarding, live with three logistics companies. I own it end to end — architecture, the accounting core, the integrations and the releases.</p>
+      <div class="feat-list">
+        <div class="fl"><span>→</span><div>Double-entry accounting with Trial Balance &amp; P&amp;L</div></div>
+        <div class="fl"><span>→</span><div>GST e-invoicing with IRN and signed QR</div></div>
+        <div class="fl"><span>→</span><div>Staff, customer, CHA and admin portals</div></div>
+        <div class="fl"><span>→</span><div>Role-based access control and full audit trail</div></div>
+      </div>
+      <div class="tags"><span class="tag">Laravel 12</span><span class="tag">PHP 8.2</span><span class="tag">MySQL</span><span class="tag">Chart.js</span><span class="tag">cPanel / Linux</span></div>
+    </div>
+
+    <div class="card rv">
+      <div class="c-top"><div class="c-ic">🤖</div><div class="c-t">GST E-Invoice AI Bot</div></div>
+      <p>Automates the GST e-invoice portal end to end — logs in, reads the captcha, requests the OTP once, holds the session, uploads invoices and returns <b>IRN, Ack No and signed QR</b>.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">Laravel</span><span class="tag">OpenAI API</span></div>
+    </div>
+
+    <div class="card rv">
+      <div class="c-top"><div class="c-ic">📦</div><div class="c-t">Live Freight Rate Engine</div></div>
+      <p>API gateway unifying <b>6 carrier rate and tracking APIs</b> plus Cogoport, surfacing live freight rates directly inside quotations.</p>
+      <div class="tags"><span class="tag">Laravel</span><span class="tag">REST APIs</span><span class="tag">OAuth2</span><span class="tag">Python</span></div>
+    </div>
+
+    <div class="card rv">
+      <div class="c-top"><div class="c-ic">🌐</div><div class="c-t">NexusHub Customer Portal</div></div>
+      <p>Customer self-service portal connected to the ERP over REST with JWT auth, deployed on cPanel as separate Node.js and Python apps.</p>
+      <div class="tags"><span class="tag">Next.js 16</span><span class="tag">FastAPI</span><span class="tag">MySQL</span><span class="tag">JWT</span></div>
+    </div>
+
+    <div class="card rv">
+      <div class="c-top"><div class="c-ic">✉️</div><div class="c-t">Sender — Campaigns</div></div>
+      <p>Multi-company WhatsApp and email campaign tool with a unified inbox — bulk campaigns, templates, a sending queue, IMAP replies and bounce tracking.</p>
+      <div class="tags"><span class="tag">Laravel 12</span><span class="tag">MySQL</span><span class="tag">IMAP</span></div>
+    </div>
+
+    <div class="card rv">
+      <div class="c-top"><div class="c-ic">📊</div><div class="c-t">GST Automation Tool</div></div>
+      <p>GST calculation and Excel automation for non-technical staff, packaged as a <b>distributable Windows EXE</b>.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">Node.js</span><span class="tag">Excel</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <div class="rv">
+    <div class="eyebrow">Toolkit</div>
+    <h2>What I work with</h2>
+    <p class="sub">Backend-leaning, comfortable across the stack, and happy owning the deploy.</p>
+  </div>
+  <div class="sk-grid">
+    <div class="sk rv"><h3>Backend</h3><div class="pills">
+      <span class="pl">Python</span><span class="pl">FastAPI</span><span class="pl">Laravel 12</span><span class="pl">PHP 8.2</span><span class="pl">Node.js</span><span class="pl">REST APIs</span><span class="pl">OAuth2</span><span class="pl">JWT</span>
+    </div></div>
+    <div class="sk rv"><h3>Frontend</h3><div class="pills">
+      <span class="pl">React</span><span class="pl">Next.js</span><span class="pl">JavaScript</span><span class="pl">HTML</span><span class="pl">CSS</span><span class="pl">Chart.js</span>
+    </div></div>
+    <div class="sk rv"><h3>Data &amp; AI</h3><div class="pills">
+      <span class="pl">MySQL</span><span class="pl">OpenAI API</span><span class="pl">Prompt engineering</span><span class="pl">Excel automation</span>
+    </div></div>
+    <div class="sk rv"><h3>Domain</h3><div class="pills">
+      <span class="pl">Double-entry accounting</span><span class="pl">GST e-invoicing</span><span class="pl">Multi-tenant SaaS</span><span class="pl">RBAC &amp; audit trails</span>
+    </div></div>
+    <div class="sk rv"><h3>Ops</h3><div class="pills">
+      <span class="pl">Git</span><span class="pl">cPanel</span><span class="pl">Linux</span><span class="pl">Production releases</span>
+    </div></div>
+  </div>
+</div></section>
+
+<section id="education"><div class="wrap">
+  <div class="rv">
+    <div class="eyebrow">Education</div>
+    <h2>Background</h2>
+  </div>
+  <div class="edu rv">
+    <div class="edu-ic">🎓</div>
+    <div>
+      <h3>B.E. in Computer Science</h3>
+      <div class="i">The Oxford College of Engineering, Bengaluru</div>
+      <div class="m mono">Dec 2022 — May 2025</div>
+    </div>
+    <div class="g"><div class="v">8.2</div><div class="k">CGPA</div></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="rv">
+    <div class="eyebrow">Contact</div>
+    <h2>Let's build something</h2>
+    <p class="sub">Open to backend and full stack roles in Bengaluru, and to hackathon teams that actually want to ship.</p>
+    <div class="cts">
+      <a href="mailto:pavankcse2025@gmail.com" class="btn btn-p">pavankcse2025@gmail.com</a>
+      <a href="tel:+919902139756" class="btn btn-s">+91 99021 39756</a>
+      <a href="https://github.com/pavan063974" target="_blank" rel="noopener" class="btn btn-s">GitHub</a>
+      <a href="https://linkedin.com/in/pavan-k-790721359" target="_blank" rel="noopener" class="btn btn-s">LinkedIn</a>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Built by Pavan K · Bengaluru, India</div></footer>
+
+<script>
+// typing effect
+(function(){
+  var lines=['Python · FastAPI · Laravel · React','Multi-tenant SaaS & fintech platforms','Accounting engines and GST automation','Backend systems that stay up'];
+  var el=document.getElementById('typed'), li=0, ci=0, del=false;
+  function tick(){
+    var t=lines[li];
+    ci += del ? -1 : 1;
+    el.innerHTML='<b>'+t.slice(0,ci)+'</b><span class="caret"></span>';
+    var d=del?34:62;
+    if(!del&&ci===t.length){d=1900;del=true}
+    else if(del&&ci===0){del=false;li=(li+1)%lines.length;d=260}
+    setTimeout(tick,d);
+  }
+  setTimeout(tick,600);
+})();
+
+// scroll reveal
+(function(){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.rv').forEach(function(n,i){ n.style.transitionDelay=(i%4*60)+'ms'; io.observe(n); });
+})();
+
+// counters
+(function(){
+  var done=false;
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting||done)return; done=true;
+      document.querySelectorAll('.stat .n').forEach(function(n){
+        var to=+n.dataset.to, cur=0, step=Math.max(1,Math.round(to/26));
+        var t=setInterval(function(){ cur+=step; if(cur>=to){cur=to;clearInterval(t)} n.textContent=cur; },34);
+      });
+    });
+  },{threshold:.4});
+  var s=document.querySelector('.stats'); if(s) io.observe(s);
+})();
+
+// nav + progress
+(function(){
+  var nav=document.getElementById('nav'), pr=document.getElementById('prog');
+  function on(){
+    var y=window.scrollY, h=document.documentElement.scrollHeight-window.innerHeight;
+    nav.classList.toggle('stuck', y>12);
+    pr.style.width=(h>0?(y/h*100):0)+'%';
+  }
+  window.addEventListener('scroll',on,{passive:true}); on();
+})();
+
+// cursor glow
+(function(){
+  var g=document.getElementById('glow'), x=window.innerWidth/2, y=240;
+  function place(){ g.style.transform='translate('+(x-310)+'px,'+(y-310)+'px)'; }
+  place();
+  window.addEventListener('pointermove',function(e){ x=e.clientX; y=e.clientY; place(); },{passive:true});
+})();
+</script>
+</body>
+</html>
